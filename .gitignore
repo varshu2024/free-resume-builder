@@ -1,0 +1,31 @@
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+.env.local
+
+# Databases
+*.sqlite3
+*.db
+!mock_resume.pdf
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
+
+# Large files
+*.zip
+*.tar.gz

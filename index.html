@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATS Resume Builder — AI-Powered with 112+ Templates</title>
+  <meta name="description" content="Build ATS-optimized resumes with AI-powered content generation, 112+ templates, real-time preview, and one-click PDF download." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- ========== TOP NAV ========== -->
+    <nav id="topnav">
+      <div class="nav-brand">
+        <div class="nav-logo">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="url(#logoGrad)"/>
+            <path d="M7 8h14M7 12h10M7 16h12M7 20h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="nav-title">ResumeATS</span>
+        <span class="nav-badge">AI Pro</span>
+      </div>
+
+      <div class="nav-tabs">
+        <button class="nav-tab active" id="tab-editor" onclick="switchTab('editor')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Editor
+        </button>
+        <button class="nav-tab" id="tab-design" onclick="switchTab('design')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 1 0 4.93 19.07"/></svg>
+          Design
+        </button>
+        <button class="nav-tab" id="tab-preview" onclick="switchTab('preview')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Preview
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <!-- AI button -->
+        <button class="btn-ai" id="btn-ai-panel" onclick="toggleAIPanel()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/></svg>
+          ✨ AI Agent
+        </button>
+        <!-- Templates button -->
+        <button class="btn-templates" onclick="openGallery()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          112+ Templates
+        </button>
+        <!-- ATS Score -->
+        <div class="ats-score-badge">
+          <div class="ats-ring">
+            <svg width="36" height="36" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15" fill="none" stroke="#1e1b4b" stroke-width="3"/>
+              <circle id="ats-ring-circle" cx="18" cy="18" r="15" fill="none" stroke="#6366f1" stroke-width="3"
+                stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2"
+                transform="rotate(-90 18 18)"/>
+            </svg>
+            <span id="ats-score-num">0</span>
+          </div>
+          <span class="ats-label">ATS</span>
+        </div>
+        <button class="btn-download" id="btn-download" onclick="downloadPDF()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PDF
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========== MAIN LAYOUT ========== -->
+    <div id="main-layout">
+
+      <!-- LEFT PANEL: Editor -->
+      <aside id="editor-panel" class="panel">
+        <div class="panel-scroll">
+
+          <section class="editor-section" id="section-personal">
+            <div class="section-header" onclick="toggleSection('personal')">
+              <div class="section-icon personal-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+              <span>Personal Info</span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="section-body" id="body-personal">
+              <div class="field-group">
+                <div class="field-row">
+                  <div class="field"><label>First Name</label><input type="text" id="f-firstName" placeholder="John" oninput="updateResume()" /></div>
+                  <div class="field"><label>Last Name</label><input type="text" id="f-lastName" placeholder="Doe" oninput="updateResume()" /></div>
+                </div>
+                <div class="field"><label>Professional Title</label><input type="text" id="f-title" placeholder="Senior Software Engineer" oninput="updateResume()" /></div>
+                <div class="field-row">
+                  <div class="field"><label>Email</label><input type="email" id="f-email" placeholder="john@example.com" oninput="updateResume()" /></div>
+                  <div class="field"><label>Phone</label><input type="tel" id="f-phone" placeholder="+1 (555) 000-0000" oninput="updateResume()" /></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label>Location</label><input type="text" id="f-location" placeholder="New York, NY" oninput="updateResume()" /></div>
+                  <div class="field"><label>LinkedIn</label><input type="text" id="f-linkedin" placeholder="linkedin.com/in/johndoe" oninput="updateResume()" /></div>
+                </div>
+                <div class="field"><label>Portfolio / Website</label><input type="text" id="f-website" placeholder="johndoe.dev" oninput="updateResume()" /></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="editor-section" id="section-summary">
+            <div class="section-header" onclick="toggleSection('summary')">
+              <div class="section-icon summary-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+              <span>Professional Summary</span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="section-body" id="body-summary">
+              <div class="field">
+                <label>Summary <span class="field-hint">2–4 sentences, keyword-rich for ATS</span></label>
+                <textarea id="f-summary" rows="4" placeholder="Results-driven software engineer with 5+ years..." oninput="updateResume(); updateATSScore()"></textarea>
+                <div class="field-actions">
+                  <div class="char-count"><span id="summary-chars">0</span>/500</div>
+                  <button class="btn-ai-inline" onclick="aiQuickSummary()" title="Generate with AI">✨ AI Generate</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="editor-section" id="section-experience">
+            <div class="section-header" onclick="toggleSection('experience')">
+              <div class="section-icon exp-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+              <span>Work Experience</span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="section-body" id="body-experience">
+              <div id="experience-list"></div>
+              <button class="btn-add" onclick="addExperience()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Experience
+              </button>
+            </div>
+          </section>
+
+          <section class="editor-section" id="section-education">
+            <div class="section-header" onclick="toggleSection('education')">
+              <div class="section-icon edu-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+              <span>Education</span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="section-body" id="body-education">
+              <div id="education-list"></div>
+              <button class="btn-add" onclick="addEducation()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Education
+              </button>
+            </div>
+          </section>
+
+          <section class="editor-section" id="section-skills">
+            <div class="section-header" onclick="toggleSection('skills')">
+              <div class="section-icon skills-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+              <span>Skills</span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="section-body" id="body-skills">
+              <div class="field">
+                <label>Technical Skills <span class="field-hint">Comma separated</span></label>
+                <textarea id="f-techSkills" rows="3" placeholder="JavaScript, React, Node.js, Python, SQL, AWS..." oninput="updateResume(); updateATSScore()"></textarea>
+              </div>
+              <div class="field">
+                <label>Soft Skills <span class="field-hint">Optional</span></label>
+                <textarea id="f-softSkills" rows="2" placeholder="Leadership, Communication, Problem Solving..." oninput="updateResume()"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="editor-section" id="section-certs">
+            <div class="section-header" onclick="toggleSection('certs')">
+              <div class="section-icon cert-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+              <span>Certifications</span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="section-body" id="body-certs">
+              <div id="certs-list"></div>
+              <button class="btn-add" onclick="addCert()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Certification
+              </button>
+            </div>
+          </section>
+
+          <section class="editor-section" id="section-projects">
+            <div class="section-header" onclick="toggleSection('projects')">
+              <div class="section-icon proj-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+              <span>Projects</span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="section-body" id="body-projects">
+              <div id="projects-list"></div>
+              <button class="btn-add" onclick="addProject()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Project
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </aside>
+
+      <!-- CENTER: Design Panel -->
+      <aside id="design-panel" class="panel hidden">
+        <div class="panel-scroll">
+          <div class="design-heading">
+            <h2>Resume Design</h2>
+            <p>Customize the look of your resume</p>
+          </div>
+
+          <div class="design-card">
+            <h3 class="design-card-title">Quick Templates</h3>
+            <button class="btn-open-gallery" onclick="openGallery()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              Browse All 112 Templates
+            </button>
+            <div style="margin-top:10px;font-size:11px;color:var(--text-muted);">Currently using: <span id="current-template-name" style="color:var(--accent-light);font-weight:600;">Indigo Classic</span></div>
+          </div>
+
+          <div class="design-card">
+            <h3 class="design-card-title">Accent Color</h3>
+            <div class="color-palette" id="color-palette">
+              <button class="color-swatch active" style="background:#6366f1" data-color="#6366f1" onclick="setAccentColorOnly('#6366f1')" title="Indigo"></button>
+              <button class="color-swatch" style="background:#0ea5e9" data-color="#0ea5e9" onclick="setAccentColorOnly('#0ea5e9')" title="Sky Blue"></button>
+              <button class="color-swatch" style="background:#10b981" data-color="#10b981" onclick="setAccentColorOnly('#10b981')" title="Emerald"></button>
+              <button class="color-swatch" style="background:#f59e0b" data-color="#f59e0b" onclick="setAccentColorOnly('#f59e0b')" title="Amber"></button>
+              <button class="color-swatch" style="background:#f43f5e" data-color="#f43f5e" onclick="setAccentColorOnly('#f43f5e')" title="Rose"></button>
+              <button class="color-swatch" style="background:#7c3aed" data-color="#7c3aed" onclick="setAccentColorOnly('#7c3aed')" title="Violet"></button>
+              <button class="color-swatch" style="background:#ec4899" data-color="#ec4899" onclick="setAccentColorOnly('#ec4899')" title="Pink"></button>
+              <button class="color-swatch" style="background:#1e40af" data-color="#1e40af" onclick="setAccentColorOnly('#1e40af')" title="Navy"></button>
+              <button class="color-swatch" style="background:#0d9488" data-color="#0d9488" onclick="setAccentColorOnly('#0d9488')" title="Teal"></button>
+              <button class="color-swatch" style="background:#ea580c" data-color="#ea580c" onclick="setAccentColorOnly('#ea580c')" title="Orange"></button>
+              <button class="color-swatch" style="background:#dc2626" data-color="#dc2626" onclick="setAccentColorOnly('#dc2626')" title="Crimson"></button>
+              <button class="color-swatch" style="background:#475569" data-color="#475569" onclick="setAccentColorOnly('#475569')" title="Slate"></button>
+              <label class="color-custom" title="Custom color">
+                <input type="color" id="custom-color" onchange="setAccentColorOnly(this.value)" />
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+              </label>
+            </div>
+          </div>
+
+          <div class="design-card">
+            <h3 class="design-card-title">Font Family</h3>
+            <div class="font-options" id="font-options">
+              <button class="font-btn active" data-font="'Inter', sans-serif" onclick="setFont(this)">Inter</button>
+              <button class="font-btn" data-font="'Outfit', sans-serif" onclick="setFont(this)">Outfit</button>
+              <button class="font-btn" data-font="'Georgia', serif" onclick="setFont(this)" style="font-family:Georgia">Georgia</button>
+              <button class="font-btn" data-font="'Times New Roman', serif" onclick="setFont(this)" style="font-family:'Times New Roman'">Times New Roman</button>
+              <button class="font-btn" data-font="'Arial', sans-serif" onclick="setFont(this)" style="font-family:Arial">Arial</button>
+            </div>
+          </div>
+
+          <div class="design-card">
+            <h3 class="design-card-title">Font Size</h3>
+            <div class="slider-row">
+              <span class="slider-label">Small</span>
+              <input type="range" id="font-size-slider" min="10" max="14" step="0.5" value="11" oninput="setFontSize(this.value)" />
+              <span class="slider-label">Large</span>
+            </div>
+            <div class="slider-value"><span id="font-size-val">11</span>px</div>
+          </div>
+
+          <div class="design-card">
+            <h3 class="design-card-title">Line Spacing</h3>
+            <div class="slider-row">
+              <span class="slider-label">Tight</span>
+              <input type="range" id="line-spacing-slider" min="1.2" max="1.8" step="0.1" value="1.4" oninput="setLineSpacing(this.value)" />
+              <span class="slider-label">Loose</span>
+            </div>
+            <div class="slider-value"><span id="line-spacing-val">1.4</span></div>
+          </div>
+
+          <div class="design-card">
+            <h3 class="design-card-title">Section Visibility</h3>
+            <div class="visibility-list">
+              <label class="toggle-row"><span>Summary</span><label class="toggle"><input type="checkbox" id="vis-summary" checked onchange="toggleVisibility('summary')"/><span class="toggle-slider"></span></label></label>
+              <label class="toggle-row"><span>Work Experience</span><label class="toggle"><input type="checkbox" id="vis-experience" checked onchange="toggleVisibility('experience')"/><span class="toggle-slider"></span></label></label>
+              <label class="toggle-row"><span>Education</span><label class="toggle"><input type="checkbox" id="vis-education" checked onchange="toggleVisibility('education')"/><span class="toggle-slider"></span></label></label>
+              <label class="toggle-row"><span>Skills</span><label class="toggle"><input type="checkbox" id="vis-skills" checked onchange="toggleVisibility('skills')"/><span class="toggle-slider"></span></label></label>
+              <label class="toggle-row"><span>Certifications</span><label class="toggle"><input type="checkbox" id="vis-certs" checked onchange="toggleVisibility('certs')"/><span class="toggle-slider"></span></label></label>
+              <label class="toggle-row"><span>Projects</span><label class="toggle"><input type="checkbox" id="vis-projects" checked onchange="toggleVisibility('projects')"/><span class="toggle-slider"></span></label></label>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: Preview -->
+      <main id="preview-panel">
+        <div id="preview-toolbar">
+          <div class="zoom-controls">
+            <button class="zoom-btn" onclick="changeZoom(-10)">−</button>
+            <span id="zoom-label">90%</span>
+            <button class="zoom-btn" onclick="changeZoom(10)">+</button>
+          </div>
+          <div class="preview-hints">
+            <span class="hint-chip">📄 ATS Optimized</span>
+            <span class="hint-chip">🔍 Keyword Friendly</span>
+            <span class="hint-chip" id="tpl-chip">✨ Indigo Classic</span>
+          </div>
+        </div>
+        <div id="preview-scroller">
+          <div id="resume-scale-wrapper">
+            <div id="resume" class="resume-paper"></div>
+          </div>
+        </div>
+      </main>
+
+    </div><!-- end main-layout -->
+  </div><!-- end app -->
+
+  <!-- ========== TEMPLATE GALLERY MODAL ========== -->
+  <div id="gallery-overlay" class="gallery-overlay hidden" onclick="closeGalleryOutside(event)">
+    <div class="gallery-modal">
+      <div class="gallery-header">
+        <div>
+          <h2>Choose Your Template</h2>
+          <p id="gallery-count">112 templates across all categories</p>
+        </div>
+        <button class="gallery-close" onclick="closeGallery()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="gallery-search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="gallery-search" placeholder="Search templates..." oninput="filterGallery()" />
+      </div>
+      <div class="gallery-filters" id="gallery-filters">
+        <button class="gfilter-btn active" onclick="filterByCategory('All', this)">All (112)</button>
+        <button class="gfilter-btn" onclick="filterByCategory('Professional', this)">Professional</button>
+        <button class="gfilter-btn" onclick="filterByCategory('Modern', this)">Modern</button>
+        <button class="gfilter-btn" onclick="filterByCategory('Creative', this)">Creative</button>
+        <button class="gfilter-btn" onclick="filterByCategory('Executive', this)">Executive</button>
+        <button class="gfilter-btn" onclick="filterByCategory('Minimal', this)">Minimal</button>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========== AI AGENT DRAWER ========== -->
+  <div id="ai-overlay" class="ai-overlay hidden" onclick="closeAIOutside(event)">
+    <div id="ai-panel" class="ai-panel">
+      <div class="ai-panel-header">
+        <div class="ai-panel-title">
+          <div class="ai-glow-dot"></div>
+          <span>AI Resume Agent</span>
+          <span class="ai-model-badge">Gemini 2.0 Flash</span>
+        </div>
+        <button class="ai-close-btn" onclick="toggleAIPanel()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- API Key Section -->
+      <div class="ai-key-section" id="ai-key-section">
+        <div class="ai-key-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          Gemini API Key
+        </div>
+        <div class="ai-key-input-row">
+          <input type="password" id="ai-api-key" placeholder="AIza..." value="" />
+          <button class="ai-key-save" onclick="saveAPIKey()">Save</button>
+        </div>
+        <div class="ai-key-hint">
+          Get a free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--accent-light);">aistudio.google.com</a>
+        </div>
+        <div id="ai-key-status" class="ai-key-status"></div>
+      </div>
+
+      <!-- AI Tabs -->
+      <div class="ai-tabs">
+        <button class="ai-tab active" id="aitab-summary" onclick="switchAITab('summary')">Summary</button>
+        <button class="ai-tab" id="aitab-build" onclick="switchAITab('build')">Build Resume</button>
+        <button class="ai-tab" id="aitab-improve" onclick="switchAITab('improve')">Improve</button>
+        <button class="ai-tab" id="aitab-jobmatch" onclick="switchAITab('jobmatch')">Job Match</button>
+      </div>
+
+      <!-- TAB: Generate Summary -->
+      <div class="ai-tab-content active" id="aic-summary">
+        <div class="ai-section-title">✨ Generate Professional Summary</div>
+        <div class="field"><label>Job Title / Role</label><input type="text" id="ai-role" placeholder="Senior Software Engineer" /></div>
+        <div class="field-row">
+          <div class="field"><label>Years Experience</label><input type="text" id="ai-years" placeholder="5" /></div>
+          <div class="field"><label>Industry</label><input type="text" id="ai-industry" placeholder="Technology" /></div>
+        </div>
+        <div class="field"><label>Key Skills <span class="field-hint">comma separated</span></label><input type="text" id="ai-skills-input" placeholder="React, Node.js, AWS..." /></div>
+        <div class="field">
+          <label>Tone</label>
+          <select id="ai-tone">
+            <option value="professional">Professional</option>
+            <option value="confident">Confident & Bold</option>
+            <option value="creative">Creative</option>
+            <option value="technical">Technical & Precise</option>
+            <option value="executive">Executive</option>
+          </select>
+        </div>
+        <button class="ai-action-btn" id="btn-gen-summary" onclick="runGenerateSummary()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Generate Summary
+        </button>
+        <div id="ai-summary-result" class="ai-result hidden"></div>
+      </div>
+
+      <!-- TAB: Build Full Resume -->
+      <div class="ai-tab-content" id="aic-build">
+        <div class="ai-section-title">🚀 Build Complete Resume with AI</div>
+        <div class="ai-info-box">AI will fill your entire resume based on your role and level. You can edit afterwards.</div>
+        <div class="field-row">
+          <div class="field"><label>First Name</label><input type="text" id="ai-build-fname" placeholder="Alex" /></div>
+          <div class="field"><label>Last Name</label><input type="text" id="ai-build-lname" placeholder="Johnson" /></div>
+        </div>
+        <div class="field"><label>Target Role</label><input type="text" id="ai-build-role" placeholder="Product Manager" /></div>
+        <div class="field-row">
+          <div class="field">
+            <label>Experience Level</label>
+            <select id="ai-build-level">
+              <option>Entry-level (0-2 years)</option>
+              <option selected>Mid-level (3-5 years)</option>
+              <option>Senior (6-10 years)</option>
+              <option>Executive (10+ years)</option>
+            </select>
+          </div>
+          <div class="field"><label>Industry</label><input type="text" id="ai-build-industry" placeholder="Technology" /></div>
+        </div>
+        <div class="field"><label>Target Company Style <span class="field-hint">optional</span></label><input type="text" id="ai-build-company" placeholder="Google, Startup, Finance firm..." /></div>
+        <button class="ai-action-btn" id="btn-build-resume" onclick="runBuildResume()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Build My Resume
+        </button>
+        <div id="ai-build-result" class="ai-result hidden"></div>
+      </div>
+
+      <!-- TAB: Improve -->
+      <div class="ai-tab-content" id="aic-improve">
+        <div class="ai-section-title">⚡ Improve Existing Content</div>
+
+        <div class="improve-section">
+          <div class="improve-section-title">Enhance Summary</div>
+          <button class="ai-action-btn secondary" onclick="runImproveSummary()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Improve My Summary
+          </button>
+          <div id="ai-improve-result" class="ai-result hidden"></div>
+        </div>
+
+        <div class="improve-section">
+          <div class="improve-section-title">Generate Bullets for a Job</div>
+          <div class="field"><label>Job Title</label><input type="text" id="ai-bullets-role" placeholder="Software Engineer" /></div>
+          <div class="field"><label>Company</label><input type="text" id="ai-bullets-company" placeholder="TechCorp Inc." /></div>
+          <div class="field"><label>Key Responsibilities <span class="field-hint">optional context</span></label><textarea id="ai-bullets-context" rows="2" placeholder="Backend APIs, team leadership, cloud migration..."></textarea></div>
+          <button class="ai-action-btn secondary" onclick="runGenerateBullets()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            Generate Bullets
+          </button>
+          <div id="ai-bullets-result" class="ai-result hidden"></div>
+        </div>
+      </div>
+
+      <!-- TAB: Job Match -->
+      <div class="ai-tab-content" id="aic-jobmatch">
+        <div class="ai-section-title">🎯 Job Description Analyzer</div>
+        <div class="ai-info-box">Paste a job description to see which keywords you should add to maximize your ATS score.</div>
+        <div class="field">
+          <label>Job Description</label>
+          <textarea id="ai-job-desc" rows="8" placeholder="Paste the full job description here...&#10;&#10;Example: 'We are looking for a Senior React Developer with 5+ years experience in TypeScript, Node.js, AWS...'"></textarea>
+        </div>
+        <button class="ai-action-btn" onclick="runJobMatch()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Analyze Job Description
+        </button>
+        <div id="ai-jobmatch-result" class="ai-result hidden"></div>
+      </div>
+
+      <!-- Loading overlay -->
+      <div id="ai-loading" class="ai-loading hidden">
+        <div class="ai-loading-content">
+          <div class="ai-spinner"></div>
+          <div id="ai-loading-text">Generating with AI...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script src="templates.js"></script>
+  <script src="ai-agent.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
